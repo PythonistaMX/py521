@@ -27,6 +27,7 @@ Las demos usan la **API compatible con *OpenAI***, así que funcionan con *Ollam
 | `03` Cuantización y ventana de contexto | 15 min |
 | `04` RAG local con fuente citada | 20 min |
 | `05` API en la red local y control de acceso | 20 min |
+| `06` Ajuste fino con QLoRA | 15 min con GPU NVIDIA (el entrenamiento, menos de 1 min); sin GPU, unos minutos más |
 
 Sin GPU, algunas celdas tardan uno o dos minutos en responder.
 
@@ -41,6 +42,7 @@ Sin GPU, algunas celdas tardan uno o dos minutos en responder.
 - [03_cuantizacion_y_ventana_de_contexto.ipynb](03_cuantizacion_y_ventana_de_contexto.ipynb)
 - [04_rag_local_con_fuente_citada.ipynb](04_rag_local_con_fuente_citada.ipynb)
 - [05_api_en_la_red_local_y_control_de_acceso.ipynb](05_api_en_la_red_local_y_control_de_acceso.ipynb)
+- [06_ajuste_fino_con_qlora.ipynb](06_ajuste_fino_con_qlora.ipynb)
 
 #### 🔹 Preliminares
 * `00` - Comprobación del entorno (*Python*, *Jupyter*, dependencias y servicio de modelos), variables de configuración, secretos (variables de entorno, `.env`, qué hacer si uno se filtra) y obtención de credenciales.
@@ -51,6 +53,7 @@ Sin GPU, algunas celdas tardan uno o dos minutos en responder.
 * `03` - **Tema 4.** El mismo modelo en dos cuantizaciones (4 y 8 bits) y con dos ventanas de contexto: memoria, tiempo al primer token y tokens por segundo, con gráficas.
 * `04` - **Tema 5.** RAG local con tres documentos ficticios de `data/`: respuesta con fuente citada, un fallo de recuperación por pregunta ambigua y cómo detectarlo.
 * `05` - **Tema 8.** Consultar el modelo desde otra aplicación por la API HTTP; quién puede acceder y cómo limitarlo con la dirección de escucha, un proxy con clave y el cortafuegos.
+* `06` - **Tema 6.** Ajuste fino de un modelo pequeño para clasificar mensajes en «Reclamo», «Consulta» o «Felicitación»: respuestas antes y después, la pérdida bajando, efectos fuera de la tarea y carga del adaptador junto al modelo base. Con GPU NVIDIA, QLoRA con *Unsloth*; sin GPU, LoRA con *PEFT*. No usa *Ollama*: necesita un entorno aparte (ver «Demo `06`: entorno aparte»).
 
 > **📝 Nota:** cada *notebook* es independiente y empieza con la misma celda de configuración. Las funciones que solo existen en *Ollama* están marcadas con 🦙; con otro motor muestran un aviso y el equivalente.
 
@@ -59,6 +62,12 @@ Tres documentos **ficticios** de una organización de ejemplo, «Taller Norte»,
 * `politica_de_teletrabajo.md`
 * `guia_de_soporte_tecnico.md`
 * `procedimiento_de_reembolso_de_gastos.md`
+
+#### 📁 Datos de ajuste (`data_ajuste/`)
+Pares **ficticios** de entrada y respuesta deseada para la demo `06`:
+* `clasificacion_entrenamiento.jsonl`: 36 pares (12 por categoría).
+* `clasificacion_prueba.jsonl`: 6 mensajes que no se usan al entrenar.
+* `registro_ejemplo_cpu.json`: registro de una ejecución sin GPU, para el plan B de la sección 6.
 
 ---
 
@@ -113,6 +122,23 @@ jupyter lab
 Abre `00_preliminares_entorno_y_secretos.ipynb` y ejecuta las celdas en orden con `Shift + Enter`. Los *notebooks* usan `http://localhost:11434/v1`, la dirección predeterminada de *Ollama*; no hay que configurar nada más.
 
 Comprobación: ejecuta la sección 1.8 de `00` (comprobación del servicio). Debe mostrar «Servicio en …: responde ✅» y ✅ en cada modelo.
+
+### Demo `06`: entorno aparte
+
+La demo `06` carga el modelo directamente en *Python* con *PyTorch*, sin *Ollama*. Sus dependencias son pesadas (varios GB), así que van en un entorno virtual aparte:
+
+```bash
+python -m venv venv-ajuste
+source venv-ajuste/bin/activate              # En Windows: venv-ajuste\Scripts\activate
+pip install -r requirements-ajuste-gpu.txt   # con GPU NVIDIA: QLoRA con Unsloth
+# o bien
+pip install -r requirements-ajuste-cpu.txt   # sin GPU: LoRA en el procesador
+jupyter lab
+```
+
+* Los modelos (`unsloth/Qwen3-1.7B-unsloth-bnb-4bit` con GPU, `Qwen/Qwen3-0.6B` sin GPU; unos 1,5 GB cada uno, licencia Apache 2.0) se descargan de *Hugging Face Hub* la primera vez. Son públicos: **no hace falta `HF_TOKEN`**.
+* Los datos están en `data_ajuste/`: 36 pares de entrenamiento y 6 de prueba, ficticios. El adaptador y el registro de cada ejecución se guardan en `salidas/`, que no se sube al repositorio.
+* En *GitHub Codespaces* no hay GPU: solo aplica el camino sin GPU, más lento (no probado ahí).
 
 ### Opción B · Contenedor de desarrollo (VS Code)
 

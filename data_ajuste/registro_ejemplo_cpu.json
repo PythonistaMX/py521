@@ -1,0 +1,73 @@
+{
+ "modo": "cpu",
+ "modelo": "Qwen/Qwen3-0.6B",
+ "pasos": 30,
+ "tamano_lote": 4,
+ "perdidas": [
+  8.8619,
+  8.7652,
+  3.3098,
+  3.8618,
+  2.3131,
+  0.8441,
+  0.7701,
+  0.6854,
+  0.9817,
+  0.9383,
+  0.6638,
+  0.2628,
+  0.1192,
+  0.137,
+  0.1643,
+  0.1246,
+  0.06,
+  0.2312,
+  0.0666,
+  0.0434,
+  0.0654,
+  0.2588,
+  0.0302,
+  0.0305,
+  0.0044,
+  0.0264,
+  0.0024,
+  0.0411,
+  0.0075,
+  0.0079
+ ],
+ "antes": {
+  "Clasifica: La batería no carga desde que la compré.": "La frase **\"La batería no carga desde que la compré\"** se clasifica como:\n\n- **Frase de desconfianza o indiferencia**  \n- **F",
+  "Clasifica: ¿Tienen estacionamiento para clientes?": "La pregunta **\"¿Tienen estacionamiento para clientes?\"** se clasifica como una **pregunta de afirmación** (verdadero-falso).",
+  "Clasifica: Qué gusto dar con un servicio tan amable.": "La frase **\"Qué gusto dar con un servicio tan amable\"** se clasifica como una **frase de expresión emocional o de agradecimiento**. En este contexto,",
+  "Clasifica: Me enviaron el cargador equivocado.": "Clasificación: **Reporte de error**  \n**Descripción:** El mensaje \"Me enviaron el cargador equivocado\" indica que hubo un error en la entrega del cargador.",
+  "Clasifica: ¿Puedo pagar en mensualidades?": "Clasificación: **Pregunta general**.",
+  "Clasifica: La entrega fue impecable, muchas gracias.": "La frase **\"La entrega fue impecable, muchas gracias.\"** se clasifica como una **comentario o agradecimiento**.",
+  "¿Cuántos días tiene una semana?": "Una semana tiene **7 días**."
+ },
+ "despues": {
+  "Clasifica: La batería no carga desde que la compré.": "Reclamo",
+  "Clasifica: ¿Tienen estacionamiento para clientes?": "Consulta",
+  "Clasifica: Qué gusto dar con un servicio tan amable.": "Felicitación",
+  "Clasifica: Me enviaron el cargador equivocado.": "Reclamo",
+  "Clasifica: ¿Puedo pagar en mensualidades?": "Consulta",
+  "Clasifica: La entrega fue impecable, muchas gracias.": "Felicitación",
+  "¿Cuántos días tiene una semana?": "7"
+ },
+ "esperada": {
+  "Clasifica: La batería no carga desde que la compré.": "Reclamo",
+  "Clasifica: ¿Tienen estacionamiento para clientes?": "Consulta",
+  "Clasifica: Qué gusto dar con un servicio tan amable.": "Felicitación",
+  "Clasifica: Me enviaron el cargador equivocado.": "Reclamo",
+  "Clasifica: ¿Puedo pagar en mensualidades?": "Consulta",
+  "Clasifica: La entrega fue impecable, muchas gracias.": "Felicitación"
+ },
+ "sin_adaptador": "Una semana tiene **7 días**.",
+ "tiempos": {
+  "carga_s": 2.1,
+  "antes_s": 14.6,
+  "entrenamiento_s": 39.8
+ },
+ "adaptador_mb": 40.4,
+ "fecha": "2026-11-27 15:12",
+ "equipo": "CPU"
+}

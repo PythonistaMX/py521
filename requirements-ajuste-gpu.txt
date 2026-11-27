@@ -1,0 +1,7 @@
+# Demo 06 (ajuste fino con QLoRA) en un equipo con GPU NVIDIA. Usa un entorno virtual aparte.
+# Instala las dependencias comunes y Unsloth, que trae PyTorch con CUDA, transformers, peft y bitsandbytes
+# en versiones compatibles entre sí. Si tu instalación de pip no elige la versión de CUDA, usa:
+#   uv pip install unsloth==2026.11.12 --torch-backend=auto
+# Versión fijada el 2026-11-27: no actualizar durante una edición del curso.
+-r requirements.txt
+unsloth==2026.11.12

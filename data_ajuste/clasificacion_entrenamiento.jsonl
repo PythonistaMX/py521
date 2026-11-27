@@ -1,0 +1,36 @@
+{"entrada": "Clasifica: El pedido llegó roto.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: Me cobraron dos veces la misma compra.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: La caja venía abierta y faltaba una pieza.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: El técnico no se presentó a la cita acordada.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: La aplicación se cierra cada vez que intento pagar.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: Recibí una talla distinta a la que pedí.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: Llevo una semana esperando la devolución de mi dinero.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: El producto dejó de funcionar al segundo día.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: Nadie contesta en la línea de atención.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: La factura tiene un importe que no corresponde.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: El repartidor dejó el paquete en otra dirección.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: La pantalla llegó rayada.", "respuesta": "Reclamo"}
+{"entrada": "Clasifica: ¿A qué hora abren?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Hacen envíos a domicilio?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Cuánto tarda en llegar un pedido?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Puedo cambiar la dirección de entrega?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Qué formas de pago aceptan?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Tienen este modelo en color azul?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Cómo restablezco mi contraseña?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿La garantía cubre daños por agua?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Abren los fines de semana?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Dónde puedo ver el estado de mi pedido?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Se puede recoger la compra en tienda?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: ¿Cuántos días tengo para hacer un cambio?", "respuesta": "Consulta"}
+{"entrada": "Clasifica: Gracias, el pedido llegó antes de lo esperado.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: Excelente atención de la persona que me ayudó por chat.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: El producto es justo lo que buscaba, muy contenta.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: Todo llegó perfecto y bien empacado.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: La instalación fue rápida y muy profesional.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: Muy buena experiencia, volveré a comprar.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: El soporte resolvió mi duda en dos minutos, gracias.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: Me encantó la calidad del material.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: Felicidades al equipo de entregas, siempre puntuales.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: La aplicación nueva es mucho más fácil de usar.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: Agradezco la paciencia del técnico, explicó todo muy bien.", "respuesta": "Felicitación"}
+{"entrada": "Clasifica: Superó mis expectativas, gracias por todo.", "respuesta": "Felicitación"}
