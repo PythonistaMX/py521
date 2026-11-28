@@ -7,9 +7,9 @@
 
 © Pythonista · Licencia CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/deed.es
 
-Este repositorio contiene los *notebooks* de demostración del curso **Py521 · IA Generativa en Entornos Locales** de **Pythonista®**, impartido por José Luis Chiquete. Cada demo ejecuta un modelo en el propio equipo y muestra un concepto del curso con datos reales: temperatura y razonamiento, comprobación de un modelo local, cuantización y ventana de contexto, RAG con fuente citada y acceso al servicio desde la red local.
+Este repositorio contiene los *notebooks* de demostración del curso **Py521 · IA Generativa en Entornos Locales** de **Pythonista®**, impartido por José Luis Chiquete. Cada demo ejecuta un modelo en el propio equipo y muestra un concepto del curso con datos reales: temperatura y razonamiento, comprobación de un modelo local, cuantización y ventana de contexto, RAG con fuente citada, acceso al servicio desde la red local, RAG con *LangChain* y un agente con confirmación humana.
 
-Las demos usan la **API compatible con *OpenAI***, así que funcionan con *Ollama* (por omisión), *LM Studio*, *llama.cpp server* o *vLLM* cambiando solo la URL y el modelo.
+Las demos `00` a `06` usan la **API compatible con *OpenAI***, así que funcionan con *Ollama* (por omisión), *LM Studio*, *llama.cpp server* o *vLLM* cambiando solo la URL y el modelo. Las demos `07` y `08` usan *LangChain* con la API nativa de *Ollama* y un entorno aparte (Python 3.11 o posterior; ver «Demos `07` y `08`: entorno aparte»).
 
 ---
 
@@ -28,6 +28,8 @@ Las demos usan la **API compatible con *OpenAI***, así que funcionan con *Ollam
 | `04` RAG local con fuente citada | 20 min |
 | `05` API en la red local y control de acceso | 20 min |
 | `06` Ajuste fino con QLoRA | 15 min con GPU NVIDIA (el entrenamiento, menos de 1 min); sin GPU, unos minutos más |
+| `07` RAG con LangChain | 25 min |
+| `08` Agente con confirmación humana | 15 min (ruta corta, 10–12 min; ruta completa, unos 15 min) |
 
 Sin GPU, algunas celdas tardan uno o dos minutos en responder.
 
@@ -43,6 +45,8 @@ Sin GPU, algunas celdas tardan uno o dos minutos en responder.
 - [04_rag_local_con_fuente_citada.ipynb](04_rag_local_con_fuente_citada.ipynb)
 - [05_api_en_la_red_local_y_control_de_acceso.ipynb](05_api_en_la_red_local_y_control_de_acceso.ipynb)
 - [06_ajuste_fino_con_qlora.ipynb](06_ajuste_fino_con_qlora.ipynb)
+- [07_rag_con_langchain.ipynb](07_rag_con_langchain.ipynb)
+- [08_agente_con_confirmacion_humana.ipynb](08_agente_con_confirmacion_humana.ipynb)
 
 #### 🔹 Preliminares
 * `00` - Comprobación del entorno (*Python*, *Jupyter*, dependencias y servicio de modelos), variables de configuración, secretos (variables de entorno, `.env`, qué hacer si uno se filtra) y obtención de credenciales.
@@ -54,6 +58,8 @@ Sin GPU, algunas celdas tardan uno o dos minutos en responder.
 * `04` - **Tema 5.** RAG local con tres documentos ficticios de `data/`: respuesta con fuente citada, un fallo de recuperación por pregunta ambigua y cómo detectarlo.
 * `05` - **Tema 8.** Consultar el modelo desde otra aplicación por la API HTTP; quién puede acceder y cómo limitarlo con la dirección de escucha, un proxy con clave y el cortafuegos.
 * `06` - **Tema 6.** Ajuste fino de un modelo pequeño para clasificar mensajes en «Reclamo», «Consulta» o «Felicitación»: respuestas antes y después, la pérdida bajando, efectos fuera de la tarea y carga del adaptador junto al modelo base. Con GPU NVIDIA, QLoRA con *Unsloth*; sin GPU, LoRA con *PEFT*. No usa *Ollama*: necesita un entorno aparte (ver «Demo `06`: entorno aparte»).
+* `07` - **Tema 7** (material del repositorio; no se imparte en clase). RAG con *LangChain* y modelos locales: la interfaz pieza por pieza (documento, cargador, divisores, *embeddings*, almacén en memoria, recuperador, modelo de chat y cadena) y un ejemplo completo con fuente citada. Al final, una sección opcional con el recuperador como herramienta de un agente. Documentos en `data_langchain/`. Necesita un entorno aparte (ver «Demos `07` y `08`: entorno aparte»).
+* `08` - **Tema 7.** Un agente con una sola herramienta (publicar un aviso en un tablero): el sistema se detiene y pide el visto bueno de una persona antes de ejecutarla. Si se acepta, el aviso se escribe en `salidas/tablero/`; si se rechaza, el tablero no cambia. Incluye una ruta corta (solo el visto bueno) y una ruta completa (también el rechazo). Plan B, si falla la ejecución en vivo: [img/plan_b_confirmacion_humana.png](img/plan_b_confirmacion_humana.png). Mismo entorno que la demo `07`.
 
 > **📝 Nota:** cada *notebook* es independiente y empieza con la misma celda de configuración. Las funciones que solo existen en *Ollama* están marcadas con 🦙; con otro motor muestran un aviso y el equivalente.
 
@@ -62,6 +68,12 @@ Tres documentos **ficticios** de una organización de ejemplo, «Taller Norte»,
 * `politica_de_teletrabajo.md`
 * `guia_de_soporte_tecnico.md`
 * `procedimiento_de_reembolso_de_gastos.md`
+
+#### 📁 Datos de RAG con LangChain (`data_langchain/`)
+Tres documentos **ficticios** de una organización de ejemplo, «Casa Verde», para la demo `07` (no son los de `data/`, para no cambiar el resultado de la demo `04`):
+* `prestamo_de_herramientas.md`
+* `huerto_comunitario.md`
+* `taller_de_reparacion.md`
 
 #### 📁 Datos de ajuste (`data_ajuste/`)
 Pares **ficticios** de entrada y respuesta deseada para la demo `06`:
@@ -91,10 +103,10 @@ Las demos funcionan sin GPU, solo con el procesador; con GPU o memoria unificada
 Etiquetas verificadas en [ollama.com/library](https://ollama.com/library) el 9-nov-2026:
 
 ```bash
-ollama pull qwen3:1.7b              # chat (demos 01, 02, 04, 05)
+ollama pull qwen3:1.7b              # chat (demos 01, 02, 04, 05, 07 y 08)
 ollama pull qwen3:1.7b-q4_K_M       # versión Q4 de la demo 03 (mismos pesos que qwen3:1.7b: no se descargan otra vez)
 ollama pull qwen3:1.7b-q8_0         # versión Q8 de la demo 03
-ollama pull qwen3-embedding:0.6b    # embeddings de la demo 04
+ollama pull qwen3-embedding:0.6b    # embeddings de las demos 04 y 07
 ```
 
 | Modelo | Descarga | Memoria medida al cargarlo* | Licencia |
@@ -139,6 +151,21 @@ jupyter lab
 * Los modelos (`unsloth/Qwen3-1.7B-unsloth-bnb-4bit` con GPU, `Qwen/Qwen3-0.6B` sin GPU; unos 1,5 GB cada uno, licencia Apache 2.0) se descargan de *Hugging Face Hub* la primera vez. Son públicos: **no hace falta `HF_TOKEN`**.
 * Los datos están en `data_ajuste/`: 36 pares de entrenamiento y 6 de prueba, ficticios. El adaptador y el registro de cada ejecución se guardan en `salidas/`, que no se sube al repositorio.
 * En *GitHub Codespaces* no hay GPU: solo aplica el camino sin GPU, más lento (no probado ahí).
+
+### Demos `07` y `08`: entorno aparte
+
+*LangChain* 1.x requiere **Python 3.11 o posterior** (el resto de las demos admite 3.10). Sus paquetes van en un entorno virtual aparte, fijados en `requirements-langchain.txt`:
+
+```bash
+python3.11 -m venv venv-langchain   # 3.11 o 3.12
+source venv-langchain/bin/activate  # En Windows: venv-langchain\Scripts\activate
+pip install -r requirements-langchain.txt
+jupyter lab
+```
+
+* Los modelos son los mismos de las demos `04` y `01`: `qwen3:1.7b` y, en la `07`, `qwen3-embedding:0.6b`.
+* La demo `07` lee `data_langchain/`. La `08` escribe avisos en `salidas/tablero/`, que no se sube al repositorio.
+* El contenedor de desarrollo y *Codespaces* instalan `requirements.txt` (Python 3.12): para estas dos demos, crea el entorno `venv-langchain` dentro del contenedor o en tu equipo.
 
 ### Opción B · Contenedor de desarrollo (VS Code)
 
