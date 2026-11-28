@@ -285,4 +285,4 @@ Este proyecto está bajo la licencia **Creative Commons Atribución 4.0 Internac
 
 Véase el archivo [LICENSE](LICENSE) para los términos completos.
 
-&copy; José Luis Chiquete Valdivieso. 2017-2026.
+&copy; Pythonista® 2017-2027.
