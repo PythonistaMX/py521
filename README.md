@@ -1,11 +1,11 @@
 # IA Generativa en Entornos Locales · Demos (Py521)
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-CC--BY%204.0-blue.svg?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT%20%2B%20CC--BY%204.0-blue.svg?style=for-the-badge)](#-licencia)
 [![Ollama](https://img.shields.io/badge/Motor-Ollama-000000?style=for-the-badge)](https://ollama.com/)
 [![API](https://img.shields.io/badge/API-compatible%20con%20OpenAI-412991?style=for-the-badge)](https://docs.ollama.com/api/openai-compatibility)
 
-© Pythonista · Licencia CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/deed.es
+© Pythonista® · Contenido bajo licencia CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/deed.es
 
 Este repositorio contiene los *notebooks* de demostración del curso **Py521 · IA Generativa en Entornos Locales** de **Pythonista®**, impartido por José Luis Chiquete. Cada demo ejecuta un modelo en el propio equipo y muestra un concepto del curso con datos reales: temperatura y razonamiento, comprobación de un modelo local, cuantización y ventana de contexto, RAG con fuente citada, acceso al servicio desde la red local, RAG con *LangChain* y un agente con confirmación humana.
 
@@ -271,18 +271,33 @@ Todo se configura con variables de entorno o con el archivo `.env` (plantilla co
 
 ## 📝 Licencia
 
-© Pythonista · Licencia CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/deed.es
+Este material es desarrollado y mantenido por **Pythonista®**.
 
-Este proyecto está bajo la licencia **Creative Commons Atribución 4.0 Internacional (CC BY 4.0)**.
+Copyright © 2017-2027 Pythonista®. Este aviso aplica tanto al contenido como al código.
+
+Este repositorio tiene **dos licencias**, según el tipo de material:
+
+| Material | Licencia |
+| :--- | :--- |
+| **Contenido**: textos, explicaciones y celdas *Markdown* de los *notebooks*, los documentos de ejemplo de `data/`, `data_ajuste/` y `data_langchain/`, este `README.md` y demás documentación | [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.es) |
+| **Código**: las celdas de código de los *notebooks* y los archivos de configuración (`requirements*.txt`, `.devcontainer/`, `.github/`) | [Licencia MIT](LICENSE) |
+
+### Contenido: CC BY 4.0
 
 **Eres libre de:**
-- ✅ Compartir el material en cualquier medio o formato
-- ✅ Adaptar, remezclar y crear contenido derivado
-- ✅ Usar con fines comerciales
+- ✅ **Compartir** el material en cualquier medio o formato
+- ✅ **Adaptar**, remezclar y crear contenido derivado
+- ✅ **Usar** con fines comerciales
 
 **Con la condición de:**
 - 📌 **Atribución:** Debes dar crédito apropiado, proporcionar un enlace a la licencia e indicar si se han realizado cambios.
 
-Véase el archivo [LICENSE](LICENSE) para los términos completos.
+El pie de cada *notebook* indica esta licencia para el contenido.
+
+### Código: MIT
+
+Puedes usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar y vender copias del código, con la condición de incluir el aviso de derechos de autor y el texto de la licencia en todas las copias o partes sustanciales. El código se proporciona «tal cual», sin garantía de ningún tipo. Véase el archivo [LICENSE](LICENSE) para los términos completos.
+
+---
 
 &copy; Pythonista® 2017-2027.
