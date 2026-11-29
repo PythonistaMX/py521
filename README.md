@@ -9,7 +9,7 @@
 
 Este repositorio contiene los *notebooks* de demostración del curso **Py521 · IA Generativa en Entornos Locales** de **Pythonista®**, impartido por José Luis Chiquete. Cada demo ejecuta un modelo en el propio equipo y muestra un concepto del curso con datos reales: temperatura y razonamiento, comprobación de un modelo local, cuantización y ventana de contexto, RAG con fuente citada, acceso al servicio desde la red local, RAG con *LangChain* y un agente con confirmación humana.
 
-Las demos `00` a `06` usan la **API compatible con *OpenAI***, así que funcionan con *Ollama* (por omisión), *LM Studio*, *llama.cpp server* o *vLLM* cambiando solo la URL y el modelo. Las demos `07` y `08` usan *LangChain* con la API nativa de *Ollama* y un entorno aparte (Python 3.11 o posterior; ver «Demos `07` y `08`: entorno aparte»).
+Las demos `00` a `06` usan la **API compatible con *OpenAI***, así que funcionan con *Ollama* (por omisión), *LM Studio*, *llama.cpp server* o *vLLM* cambiando solo la URL y el modelo. Las demos `07` y `08` usan *LangChain* con la API nativa de *Ollama* y un entorno aparte (Python 3.13 o posterior; ver «Demos `07` y `08`: entorno aparte»).
 
 ---
 
@@ -148,13 +148,15 @@ pip install -r requirements-ajuste-cpu.txt   # sin GPU: LoRA en el procesador
 jupyter lab
 ```
 
+*Unsloth* (camino con GPU) admite hasta *Python* 3.14, no 3.15: crea `venv-ajuste` con `python3.14 -m venv venv-ajuste`. El camino sin GPU funciona también con 3.15.
+
 * Los modelos (`unsloth/Qwen3-1.7B-unsloth-bnb-4bit` con GPU, `Qwen/Qwen3-0.6B` sin GPU; unos 1,5 GB cada uno, licencia Apache 2.0) se descargan de *Hugging Face Hub* la primera vez. Son públicos: **no hace falta `HF_TOKEN`**.
 * Los datos están en `data_ajuste/`: 36 pares de entrenamiento y 6 de prueba, ficticios. El adaptador y el registro de cada ejecución se guardan en `salidas/`, que no se sube al repositorio.
 * En *GitHub Codespaces* no hay GPU: solo aplica el camino sin GPU, más lento (no probado ahí).
 
 ### Demos `07` y `08`: entorno aparte
 
-*LangChain* 1.x requiere **Python 3.11 o posterior**. Sus paquetes van en un entorno virtual aparte, fijados en `requirements-langchain.txt`:
+Las demos `07` y `08` usan **Python 3.13 o posterior**. Sus paquetes van en un entorno virtual aparte, fijados en `requirements-langchain.txt`:
 
 ```bash
 python3 -m venv venv-langchain   # 3.13 o posterior

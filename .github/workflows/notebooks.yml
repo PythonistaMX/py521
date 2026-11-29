@@ -1,7 +1,7 @@
 name: Notebooks Smoke Test
 
 # Las demos necesitan un modelo corriendo en el equipo (Ollama u otro), así que aquí
-# no se ejecutan: se comprueba que las dependencias se instalen en Python 3.10 y 3.12,
+# no se ejecutan: se comprueba que las dependencias se instalen en Python 3.13, 3.14 y 3.15,
 # que cada notebook tenga una estructura válida y que el código de sus celdas no tenga
 # errores de sintaxis.
 
@@ -69,3 +69,24 @@ jobs:
               print("\n[VALIDACIÓN] Fallaron:", *fallas, sep="\n  - ")
               sys.exit(1)
           PY
+
+  ajuste-gpu:
+    # Unsloth (requirements-ajuste-gpu.txt) declara requires-python <3.15, así que este
+    # job resuelve el entorno de la demo 06 con GPU solo en 3.13 y 3.14, sin descargar
+    # PyTorch: comprueba que los pines sigan siendo compatibles entre sí.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+
+      - name: Resolver requirements-ajuste-gpu.txt en Python ${{ matrix.python-version }}
+        run: uv pip compile --python-version "${{ matrix.python-version }}" requirements-ajuste-gpu.txt -o /dev/null
