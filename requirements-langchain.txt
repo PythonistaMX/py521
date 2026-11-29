@@ -8,8 +8,8 @@ langchain-ollama==1.2.0
 langchain-text-splitters==1.2.0
 langchain-community==0.4.2
 ollama==0.6.3
-numpy==2.5.4
-httpx==0.28.1
+numpy==2.5.5
+httpx==0.29.0
 python-dotenv==1.2.4
 jupyterlab==4.6.6
 ipykernel==7.4.0

@@ -3,14 +3,11 @@
 # Versiones fijadas el 2026-11-10: no actualizar durante una edición del curso.
 # NumPy, Matplotlib e ipykernel ya no publican versiones para Python 3.10;
 # en ese caso se instala la última compatible.
-openai==3.49.0
-httpx==0.28.1
-numpy==2.5.4; python_version >= "3.11"
-numpy==2.2.6; python_version < "3.11"
-matplotlib==3.11.2; python_version >= "3.11"
-matplotlib==3.10.9; python_version < "3.11"
+openai==3.60.0
+httpx==0.29.0
+numpy==2.5.5
+matplotlib==3.11.2
 python-dotenv==1.2.4
 # Jupyter
 jupyterlab==4.6.6
-ipykernel==7.4.0; python_version >= "3.11"
-ipykernel==7.3.0; python_version < "3.11"
+ipykernel==7.4.0
