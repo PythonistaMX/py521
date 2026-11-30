@@ -1,6 +1,6 @@
-# Entorno del notebook 07 «RAG con LangChain» (py521). Requiere Python 3.11 o posterior (LangChain 1.x no admite 3.10).
+# Entorno de los notebooks 07 «RAG con LangChain» y 08 «Agente con confirmación humana» (py521). Requiere Python 3.13 o posterior.
 # El motor de modelos (Ollama) se instala aparte, en el equipo.
-# Versiones fijadas el 2026-11-27 (consultadas en PyPI): no actualizar durante una edición del curso.
+# Versiones fijadas el 2026-11-29 (consultadas en PyPI): no actualizar durante una edición del curso.
 # Las versiones de httpx, numpy, python-dotenv, jupyterlab e ipykernel son las mismas de requirements.txt.
 langchain==1.5.2
 langchain-core==1.8.5
