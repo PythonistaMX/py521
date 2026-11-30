@@ -1,7 +1,7 @@
 # Demo 06 (ajuste fino) sin GPU: LoRA en el procesador con PEFT (plan B). Usa un entorno virtual aparte.
 # En Linux, para descargar PyTorch sin CUDA (más pequeño), instala antes:
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu
-# Versiones fijadas el 2026-11-27 (probadas en Python 3.13); para Python 3.10 se instala la última compatible.
+# Versiones fijadas el 2026-11-27 (probadas en Python 3.13). Requiere Python 3.13 o posterior.
 -r requirements.txt
 torch==2.15.0
 transformers==5.24.1
