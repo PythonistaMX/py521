@@ -1,6 +1,6 @@
 # IA Generativa en Entornos Locales · Demos (Py521)
 
-[![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.13+-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT%20%2B%20CC--BY%204.0-blue.svg?style=for-the-badge)](#-licencia)
 [![Ollama](https://img.shields.io/badge/Motor-Ollama-000000?style=for-the-badge)](https://ollama.com/)
 [![API](https://img.shields.io/badge/API-compatible%20con%20OpenAI-412991?style=for-the-badge)](https://docs.ollama.com/api/openai-compatibility)
@@ -9,14 +9,14 @@
 
 Este repositorio contiene los *notebooks* de demostración del curso **Py521 · IA Generativa en Entornos Locales** de **Pythonista®**, impartido por José Luis Chiquete. Cada demo ejecuta un modelo en el propio equipo y muestra un concepto del curso con datos reales: temperatura y razonamiento, comprobación de un modelo local, cuantización y ventana de contexto, RAG con fuente citada, acceso al servicio desde la red local, RAG con *LangChain* y un agente con confirmación humana.
 
-Las demos `00` a `06` usan la **API compatible con *OpenAI***, así que funcionan con *Ollama* (por omisión), *LM Studio*, *llama.cpp server* o *vLLM* cambiando solo la URL y el modelo. Las demos `07` y `08` usan *LangChain* con la API nativa de *Ollama* y un entorno aparte (Python 3.11 o posterior; ver «Demos `07` y `08`: entorno aparte»).
+Las demos `00` a `06` usan la **API compatible con *OpenAI***, así que funcionan con *Ollama* (por omisión), *LM Studio*, *llama.cpp server* o *vLLM* cambiando solo la URL y el modelo. Las demos `07` y `08` usan *LangChain* con la API nativa de *Ollama* y un entorno aparte (Python 3.13 o posterior; ver «Demos `07` y `08`: entorno aparte»).
 
 ---
 
 ## 🎬 Acerca de las demos
 
 * En clase, quien imparte el curso ejecuta las demos en vivo. Este repositorio sirve para repetirlas después en tu equipo, a tu ritmo.
-* Para repetirlas necesitas instalar tres programas: [*Python*](https://www.python.org/downloads/) 3.10 o posterior, [*Git*](https://git-scm.com/downloads) y [*Ollama*](https://ollama.com/download). Los pasos están en la sección «Requisitos e instalación».
+* Para repetirlas necesitas instalar tres programas: [*Python*](https://www.python.org/downloads/) 3.13 o posterior, [*Git*](https://git-scm.com/downloads) y [*Ollama*](https://ollama.com/download). Los pasos están en la sección «Requisitos e instalación».
 * Duración aproximada de cada demo, con los modelos ya descargados:
 
 | *Notebook* | Duración aproximada |
@@ -89,7 +89,7 @@ Pares **ficticios** de entrada y respuesta deseada para la demo `06`:
 
 | Componente | Versión o capacidad |
 |---|---|
-| *Python* | 3.10 o posterior |
+| *Python* | 3.13 o posterior |
 | *Jupyter* | *JupyterLab* o VS Code con la extensión de *Jupyter* |
 | [*Git*](https://git-scm.com/downloads) | Cualquier versión reciente, para clonar el repositorio |
 | Motor de modelos | [*Ollama*](https://ollama.com/download) (probado con 0.40.16) u otro con API compatible con *OpenAI* |
@@ -148,16 +148,18 @@ pip install -r requirements-ajuste-cpu.txt   # sin GPU: LoRA en el procesador
 jupyter lab
 ```
 
+*Unsloth* (camino con GPU) admite hasta *Python* 3.14, no 3.15: crea `venv-ajuste` con `python3.14 -m venv venv-ajuste`. El camino sin GPU funciona también con 3.15.
+
 * Los modelos (`unsloth/Qwen3-1.7B-unsloth-bnb-4bit` con GPU, `Qwen/Qwen3-0.6B` sin GPU; unos 1,5 GB cada uno, licencia Apache 2.0) se descargan de *Hugging Face Hub* la primera vez. Son públicos: **no hace falta `HF_TOKEN`**.
 * Los datos están en `data_ajuste/`: 36 pares de entrenamiento y 6 de prueba, ficticios. El adaptador y el registro de cada ejecución se guardan en `salidas/`, que no se sube al repositorio.
 * En *GitHub Codespaces* no hay GPU: solo aplica el camino sin GPU, más lento (no probado ahí).
 
 ### Demos `07` y `08`: entorno aparte
 
-*LangChain* 1.x requiere **Python 3.11 o posterior** (el resto de las demos admite 3.10). Sus paquetes van en un entorno virtual aparte, fijados en `requirements-langchain.txt`:
+Las demos `07` y `08` usan **Python 3.13 o posterior**. Sus paquetes van en un entorno virtual aparte, fijados en `requirements-langchain.txt`:
 
 ```bash
-python3.11 -m venv venv-langchain   # 3.11 o 3.12
+python3 -m venv venv-langchain   # 3.13 o posterior
 source venv-langchain/bin/activate  # En Windows: venv-langchain\Scripts\activate
 pip install -r requirements-langchain.txt
 jupyter lab
@@ -165,11 +167,11 @@ jupyter lab
 
 * Los modelos son los mismos de las demos `04` y `01`: `qwen3:1.7b` y, en la `07`, `qwen3-embedding:0.6b`.
 * La demo `07` lee `data_langchain/`. La `08` escribe avisos en `salidas/tablero/`, que no se sube al repositorio.
-* El contenedor de desarrollo y *Codespaces* instalan `requirements.txt` (Python 3.12): para estas dos demos, crea el entorno `venv-langchain` dentro del contenedor o en tu equipo.
+* El contenedor de desarrollo y *Codespaces* instalan `requirements.txt` (Python 3.15): para estas dos demos, crea el entorno `venv-langchain` dentro del contenedor o en tu equipo.
 
 ### Opción B · Contenedor de desarrollo (VS Code)
 
-La carpeta `.devcontainer/` crea un contenedor con *Python* 3.12, *Jupyter* y `requirements.txt` (imagen oficial `mcr.microsoft.com/devcontainers/python`). Requiere *Docker* y la extensión *Dev Containers*: **Dev Containers: Reopen in Container**.
+La carpeta `.devcontainer/` crea un contenedor con *Python* 3.15, *Jupyter* y `requirements.txt` (imagen oficial `mcr.microsoft.com/devcontainers/python`). Requiere *Docker* y la extensión *Dev Containers*: **Dev Containers: Reopen in Container**.
 
 *Ollama* queda **fuera del contenedor**, instalado en el equipo: el acceso a la GPU desde un contenedor depende del fabricante y, en Mac, *Docker* no usa la GPU. Dentro del contenedor, `LLM_DEFAULT_BASE_URL=http://host.docker.internal:11434/v1` apunta al equipo anfitrión: es el valor que toma `LLM_BASE_URL` si no la defines tú (en `.env` o como variable de entorno).
 
