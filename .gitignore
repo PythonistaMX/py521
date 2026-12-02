@@ -11,6 +11,12 @@ __pycache__/
 venv/
 env/
 ENV/
+# Cubre venv-ajuste/ y venv-langchain/, que menciona el README
+venv-*/
+
+# Ajuste fino (Unsloth)
+# Caché de código que Unsloth genera al ajustar modelos
+unsloth_compiled_cache/
 
 # Secretos: el archivo .env nunca se sube (usa .env.example como plantilla)
 .env
