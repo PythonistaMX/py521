@@ -7,6 +7,19 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 2
+    # uuid-utils es una biblioteca auxiliar para crear identificadores únicos
+    # (UUID). No la pedimos en requirements-langchain.txt: la instalan
+    # langchain-core y langsmith, paquetes del entorno de las demos 07 y 08.
+    # langsmith 0.16.2 solo admite uuid-utils de la serie 0.x (el rango que
+    # declara es >=0.12.0 y menor que 1.0). Dependabot trata el archivo lock
+    # como una lista de paquetes directos y, sin esta regla, volvería a
+    # proponer 1.2.0 o posterior, que pip no puede instalar junto a ese
+    # langsmith. Retira esta excepción cuando langsmith (o un lock
+    # regenerado) permita uuid-utils 1.x, y entonces regenera el lock
+    # completo.
+    ignore:
+      - dependency-name: uuid-utils
+        versions: [">=1.0.0"]
 
   - package-ecosystem: github-actions
     directory: /
