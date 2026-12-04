@@ -1,0 +1,92 @@
+name: LangChain lock
+
+# Las demos 07 y 08 usan un entorno de Python aparte. Este flujo no las
+# ejecuta: solo instala el archivo de versiones fijadas (el «lock») y
+# comprueba que los paquetes sean compatibles entre sí y se puedan importar.
+#
+# Un archivo lock lista la versión exacta de cada paquete: no solo de los
+# que escribimos en requirements-langchain.txt, también de los que ellos
+# necesitan (dependencias transitivas). Si se cambia una sola línea del
+# lock sin revisar el resto, pip puede encontrar un conflicto y la
+# instalación falla. Eso ocurrió cuando uuid-utils pasó a 1.2.0 y
+# langsmith 0.16.2, que exige uuid-utils menor que 1.0, dejó de ser
+# compatible.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "requirements-langchain.lock.txt"
+      - "requirements-langchain.txt"
+      - ".github/workflows/langchain-lock.yml"
+  push:
+    branches: [main]
+    paths:
+      - "requirements-langchain.lock.txt"
+      - "requirements-langchain.txt"
+      - ".github/workflows/langchain-lock.yml"
+  workflow_dispatch:
+
+# Un solo grupo a la vez por solicitud de cambios o por envío: si llega
+# uno nuevo, se cancela el que todavía está corriendo, para no gastar
+# minutos de más.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+# Este flujo solo lee el repositorio. No usa secretos ni escribe nada.
+permissions:
+  contents: read
+
+jobs:
+  langchain-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14", "3.15"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-langchain.lock.txt
+
+      # En Python 3.15, zstandard 0.25.0 (dependencia de langsmith) no
+      # publica una rueda precompilada; pip lo compila en el corredor.
+      # ubuntu-latest ya trae un compilador de C, no hace falta instalar
+      # otra herramienta.
+      - name: Instalar el lock y comprobar compatibilidad
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-langchain.lock.txt
+          pip check
+
+      - name: Importar los paquetes principales
+        run: |
+          python - <<'PY'
+          import importlib
+          import importlib.metadata as md
+          import sys
+
+          print("python", sys.version.replace("\n", " "))
+          paquetes = [
+              "langchain",
+              "langchain_core",
+              "langsmith",
+              "langgraph",
+              "ollama",
+          ]
+          for nombre in paquetes:
+              importlib.import_module(nombre)
+              dist = nombre.replace("_", "-")
+              print(f"import OK {nombre} {md.version(dist)}")
+          PY
