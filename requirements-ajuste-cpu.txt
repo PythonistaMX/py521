@@ -4,6 +4,6 @@
 # Versiones fijadas el 2026-11-27 (probadas en Python 3.13). Requiere Python 3.13 o posterior.
 -r requirements.txt
 torch==2.15.0
-transformers==5.24.1
+transformers==5.25.0
 peft==0.22.0
 accelerate==1.16.0
